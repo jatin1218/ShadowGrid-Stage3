@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="UTF-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ShadowGrid | Test results</title
+  ><link rel="stylesheet" href="../css/style.css" /><style>
+    article {
+      max-width: 1100px;
+      margin: 4vh auto;
+      padding: 20px;
+    }
+    section {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
+      gap: 0 32px;
+    }
+    .row {
+      font-size: 16px;
+    }
+    .row b {
+      color: var(--mint);
+    }
+  </style>
+  <article>
+    <a href="../">ShadowGrid / Return to game</a>
+    <p>Automated checks · Stage 3</p>
+    <h1>Running checks</h1>
+    <section></section>
+  </article>
+  <script type="module">
+    import { suite } from './suite.js'
+    import { levels } from '../js/config.js'
+    const result = suite(
+      await Promise.all(
+        levels.map(async (k) =>
+          (await fetch('../levels/' + k + '.json')).json(),
+        ),
+      ),
+      await (await fetch('./routes.json')).json(),
+      await (await fetch('./quiet.json')).json(),
+      await (await fetch('./tactical.json')).json(),
+    )
+    document.querySelector('h1').textContent =
+      result.filter((r) => r.pass).length + ' of ' + result.length + ' passed'
+    document.querySelector('section').innerHTML = result
+      .map(
+        (r) =>
+          '<div class="row">' +
+          r.name +
+          (r.pass ? '<b>PASS</b>' : '<strong>FAIL</strong>') +
+          '</div>',
+      )
+      .join('')
+  </script>
+</html>

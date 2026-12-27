@@ -1,0 +1,8 @@
+hide 14 actual 8,5 peak 8,5 peak weight 1.0000 actual weight 1.0000 confidence 0.950
+stone 12 actual 7,14 peak 7,14 peak weight 0.2885 actual weight 0.2885 confidence 0.938
+stay 22 actual 10,1 peak 10,1 / 11,1 peak weight 0.4000 actual weight 0.4000 confidence 0.963
+sprint 28 actual 18,1 peak 11,1 peak weight 0.4070 actual weight 0.0007 confidence 0.902
+fieldDoor 30 actual 9,1 peak 9,1 peak weight 0.0906 actual weight 0.0906 confidence 0.761
+fieldTurn 34 actual 10,1 peak 10,1 peak weight 0.1153 actual weight 0.1153 confidence 0.692
+fieldAisle 17 actual 8,4 peak 8,4 peak weight 0.1882 actual weight 0.1882 confidence 1.000
+fieldMiss 24 actual 14,1 peak 11,4 peak weight 0.1164 actual weight 0.0028 confidence 0.760

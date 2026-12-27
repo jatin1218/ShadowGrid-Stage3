@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>ShadowGrid · Layout checks</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <style>
+    body {
+      padding: 16px;
+    }
+    iframe {
+      display: block;
+      border: none;
+      transform-origin: top left;
+    }
+    #stage {
+      overflow: hidden;
+    }
+    p {
+      margin-block: 12px;
+    }
+  </style>
+  <h2>Viewport checks</h2>
+  <p>Checks the visible board, bottom controls and horizontal fit.</p>
+  <div id="results"></div>
+  <div id="stage"></div>
+  <script type="module">
+    const sizes = [
+      [375, 812],
+      [390, 844],
+      [1366, 768],
+      [1920, 1080],
+    ]
+    const stage = document.querySelector('#stage')
+    for (const [w, h] of sizes) {
+      const frame = document.createElement('iframe')
+      frame.width = w
+      frame.height = h
+      const scale = Math.min(1, (innerWidth - 36) / w)
+      frame.style.transform = 'scale(' + scale + ')'
+      stage.style.height = h * scale + 'px'
+      const ready = new Promise((resolve) => (frame.onload = resolve))
+      frame.src = '../?play&pause'
+      stage.replaceChildren(frame)
+      await ready
+      const doc = frame.contentDocument
+      if (!doc.querySelector('#map'))
+        await new Promise((resolve) => {
+          const obs = new MutationObserver(() => {
+            if (doc.querySelector('#map')) {
+              obs.disconnect()
+              resolve()
+            }
+          })
+          obs.observe(doc.body, { childList: true, subtree: true })
+        })
+      await doc.fonts.ready
+      await new Promise(requestAnimationFrame)
+      const rect = (s) => doc.querySelector(s)?.getBoundingClientRect()
+      const b = rect('#map'),
+        bar = rect('#bottom')
+      const ok =
+        b?.width > 0 &&
+        b.right <= w + 1 &&
+        b.top >= 0 &&
+        b.bottom <= bar.top + 1 &&
+        bar.bottom <= h + 1 &&
+        doc.documentElement.scrollWidth <= w
+      const p = document.createElement('p')
+      p.textContent = [
+        w + ' × ' + h,
+        ok ? 'PASS' : 'FAIL',
+        'board ' + Math.round(b?.width) + ' × ' + Math.round(b?.height),
+        'controls end ' + Math.round(bar?.bottom),
+        'page width ' + doc.documentElement.scrollWidth,
+      ].join(' · ')
+      document.querySelector('#results').append(p)
+    }
+  </script>
+</html>

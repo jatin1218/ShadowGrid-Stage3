@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><title>ShadowGrid · Renderer benchmark</title
+  ><link rel="stylesheet" href="../css/style.css" />
+  <article class="page stack">
+    <h2>Canvas frame timing</h2>
+    <p>
+      Maximum Security Facility · 40 × 28 · High quality · 30 frames · simulated
+      guard turns every 9 frames with tactical lighting. This measures the renderer and browser
+      refresh, excluding worker and UI updates. Draw submission measures JavaScript only. Long refresh gaps can indicate scheduling delays. Keep this page visible.
+    </p>
+    <strong id="output">Sampling frames…</strong>
+    <canvas id="map"></canvas><a href="../">Back to ShadowGrid</a>
+  </article>
+  <script type="module">
+    import { loadMaps } from '../js/maps.js'
+    import { createRound } from '../js/game.js'
+    import { frame, draw, prepare } from '../js/renderer.js'
+    const m = (await loadMaps()).at(-1),
+      r = createRound(m, 0,true,true)
+    prepare(document.querySelector('#map'), m, {
+      quality: 'High',
+      labels: true,
+      grid: true,
+    })
+    frame(r)
+    const samples=[], work=[]
+    let start,
+      count = 0
+    function sample(now) {
+      if (!count) start = now
+      samples.push(now)
+      const began=performance.now()
+      if(count%9===0){
+        r.tick++
+        r.guards=r.guards.map(g=>({...g,d:(g.d+1)%4}))
+        frame(r,now)
+      }
+      draw(now, { vision: true, speed: 1 })
+      work.push(performance.now()-began)
+      if (++count <= 30) requestAnimationFrame(sample)
+      else {
+        work.sort((a,b)=>a-b)
+        document.querySelector('#output').textContent =
+          '30 intervals · ' +
+          (30000 / (now - start)).toFixed(1) +
+          ' frames/s · ' +
+          (innerWidth + ' × ' + innerHeight) +
+          ' · DPR ' +
+          devicePixelRatio + ' · Draw submission median ' + work[15].toFixed(2) +
+          ' ms · p95 ' + work[29].toFixed(2) + ' ms · Refresh gaps above 500 ms '+
+          samples.slice(1).filter((t,i)=>t-samples[i]>500).length
+      }
+    }
+    requestAnimationFrame(sample)
+  </script>
+</html>

@@ -1,0 +1,129 @@
+PASS Wall blocks sight
+PASS Running footsteps
+PASS Stone distraction
+PASS Lost contact
+PASS Radio coordination
+PASS Heatmap spread
+PASS Compare modes
+PASS Warehouse · every floor cell connects to spawn and exit
+PASS Courtyard · every floor cell connects to spawn and exit
+PASS Maze · every floor cell connects to spawn and exit
+PASS Corporate Office · every floor cell connects to spawn and exit
+PASS Underground Parking · every floor cell connects to spawn and exit
+PASS Research Laboratory · every floor cell connects to spawn and exit
+PASS Shipping Container Yard · every floor cell connects to spawn and exit
+PASS Metro Station · every floor cell connects to spawn and exit
+PASS Data Centre · every floor cell connects to spawn and exit
+PASS Military Training Base · every floor cell connects to spawn and exit
+PASS Industrial Factory · every floor cell connects to spawn and exit
+PASS Maximum Security Facility · every floor cell connects to spawn and exit
+PASS Quiet step and wall collision
+PASS Stone stops at wall and respects cooldown
+PASS Cone inclusive edge, rear and radius
+PASS Hearing threshold along walkable paths
+PASS No duplicate radio events
+PASS Probability mass, walls and cleared cells
+PASS Four distinct high probability targets
+PASS Hidden paths give identical messages and moves for 12 ticks
+PASS Pause freezes simulation and resume advances once
+PASS Fresh round clears clues, counters and positions
+PASS CSV escaping and header order
+PASS Full Warehouse input replay · Escaped
+PASS Full Warehouse input replay · Caught
+PASS Contact takes precedence at exit
+PASS Warehouse · 240 patrol ticks, staggered movement and sector coverage
+PASS Courtyard · 240 patrol ticks, staggered movement and sector coverage
+PASS Maze · 240 patrol ticks, staggered movement and sector coverage
+PASS Corporate Office · 240 patrol ticks, staggered movement and sector coverage
+PASS Underground Parking · 240 patrol ticks, staggered movement and sector coverage
+PASS Research Laboratory · 240 patrol ticks, staggered movement and sector coverage
+PASS Shipping Container Yard · 240 patrol ticks, staggered movement and sector coverage
+PASS Metro Station · 240 patrol ticks, staggered movement and sector coverage
+PASS Data Centre · 240 patrol ticks, staggered movement and sector coverage
+PASS Military Training Base · 240 patrol ticks, staggered movement and sector coverage
+PASS Industrial Factory · 240 patrol ticks, staggered movement and sector coverage
+PASS Maximum Security Facility · 240 patrol ticks, staggered movement and sector coverage
+PASS Both modes reproduce the same patrol for a shared seed
+PASS Changing seed varies all four paths
+PASS Recently cleared cells regain search priority over time
+PASS Warehouse · dimensions, border, four distinct guards, safe start and exit
+PASS Warehouse · quiet escape with both AI modes
+PASS Courtyard · dimensions, border, four distinct guards, safe start and exit
+PASS Courtyard · quiet escape with both AI modes
+PASS Maze · dimensions, border, four distinct guards, safe start and exit
+PASS Maze · quiet escape with both AI modes
+PASS Corporate Office · dimensions, border, four distinct guards, safe start and exit
+PASS Corporate Office · quiet escape with both AI modes
+PASS Underground Parking · dimensions, border, four distinct guards, safe start and exit
+PASS Underground Parking · quiet escape with both AI modes
+PASS Research Laboratory · dimensions, border, four distinct guards, safe start and exit
+PASS Research Laboratory · quiet escape with both AI modes
+PASS Shipping Container Yard · dimensions, border, four distinct guards, safe start and exit
+PASS Shipping Container Yard · quiet escape with both AI modes
+PASS Metro Station · dimensions, border, four distinct guards, safe start and exit
+PASS Metro Station · quiet escape with both AI modes
+PASS Data Centre · dimensions, border, four distinct guards, safe start and exit
+PASS Data Centre · quiet escape with both AI modes
+PASS Military Training Base · dimensions, border, four distinct guards, safe start and exit
+PASS Military Training Base · quiet escape with both AI modes
+PASS Industrial Factory · dimensions, border, four distinct guards, safe start and exit
+PASS Industrial Factory · quiet escape with both AI modes
+PASS Maximum Security Facility · dimensions, border, four distinct guards, safe start and exit
+PASS Maximum Security Facility · quiet escape with both AI modes
+PASS Only terrain and sensor fields cross the worker boundary
+PASS After a real sighting, two hidden positions produce identical search decisions
+PASS Mass cannot cross a wall faster than a legal floor path
+PASS A barrier blocks a short sound and strength drops with path distance
+PASS A single impact gives Suspicious, Investigate and eventual patrol recovery
+PASS Search replay has four distinct assignments and a prediction miss
+PASS Simple AI has no heatmap on the shared trace
+PASS Scoring deductions and lower bound
+PASS Warehouse · quiet escape under both Field modes
+PASS Courtyard · quiet escape under both Field modes
+PASS Maze · quiet escape under both Field modes
+PASS Corporate Office · quiet escape under both Field modes
+PASS Underground Parking · quiet escape under both Field modes
+PASS Research Laboratory · quiet escape under both Field modes
+PASS Shipping Container Yard · quiet escape under both Field modes
+PASS Metro Station · quiet escape under both Field modes
+PASS Data Centre · quiet escape under both Field modes
+PASS Military Training Base · quiet escape under both Field modes
+PASS Industrial Factory · quiet escape under both Field modes
+PASS Maximum Security Facility · quiet escape under both Field modes
+PASS Field · no world, stance or exposure in worker input
+PASS Field · two silent hidden positions give identical observations and decisions for 40 ticks
+PASS Field · delayed recognition, immediate loss and independent radio delay
+PASS Field · directed diffusion stays on reachable cells
+PASS Field · all floor ranges, running and crouching
+PASS Field · peek and aim preserve position, preview agrees with impact and cooldown
+PASS fieldDoor · hidden peak match
+PASS fieldTurn · hidden peak match
+PASS fieldAisle · hidden peak match
+PASS fieldMiss · hidden peak miss
+PASS Study · excludes practice and demo, median includes only captures
+PASS Warehouse · tactical escape in both modes
+PASS Courtyard · tactical escape in both modes
+PASS Maze · tactical escape in both modes
+PASS Corporate Office · tactical escape in both modes
+PASS Underground Parking · tactical escape in both modes
+PASS Research Laboratory · tactical escape in both modes
+PASS Shipping Container Yard · tactical escape in both modes
+PASS Metro Station · tactical escape in both modes
+PASS Data Centre · tactical escape in both modes
+PASS Military Training Base · tactical escape in both modes
+PASS Industrial Factory · tactical escape in both modes
+PASS Maximum Security Facility · tactical escape in both modes
+PASS Split formation uses distinct reachable targets and two escape paths
+PASS Simple uses no tactical forecast
+PASS opsNorth · hidden position and predicted peak
+PASS opsWest · hidden position and predicted peak
+PASS opsEast · hidden position and predicted peak
+PASS opsMiss · hidden position and predicted peak
+PASS Velocity increases under sustained running and decreases on release
+PASS lab · glass transmits vision and stops movement
+PASS office · glass transmits vision and stops movement
+PASS Facility shutter updates topology only in this round and is reported only when visible
+PASS Same evidence after visual loss gives identical tactical decisions for 40 ticks
+126/126 passed
+PASS storage double · existing history preserved and CSV combines both schemas
+PASS source audit · no world imports or player references in AI modules

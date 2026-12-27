@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>ShadowGrid · Stage 3 progress</title
+  ><link rel="stylesheet" href="../css/style.css" /><style>
+    article {
+      max-width: 1060px;
+      margin: auto;
+      padding: 4vh 5vw 10vh;
+    }
+    article > * {
+      margin: 18px 0;
+    }
+    article h2 {
+      margin-top: 38px;
+      color: #67e8ce;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+      border: 1px solid var(--edge);
+      border-radius: 8px;
+    }
+    a {
+      line-height: 1.6;
+    }
+    article p {
+      color: #ccdae7;
+    }
+    article nav {
+      gap: 20px;
+    }
+    article .card img {
+      width: 100%;
+    }
+    .card h3 {
+      line-height: 1.18;
+    }
+    details p {
+      margin: 12px 0;
+    }
+    summary {
+      cursor: pointer;
+      color: #64e6fa;
+    }
+    ul {
+      line-height: 1.75;
+      padding-left: 22px;
+    }
+  </style>
+  <article>
+    <div class="mini">EdQuest · Stage 03 · 26 December 2026</div>
+    <h1>ShadowGrid</h1>
+    <p>
+      <strong>Stealth Guard Search AI</strong><br />Jitendra Vishwakarma ·
+      Mentor Hanish Patil
+    </p>
+    <nav>
+      <a href="../">Play ShadowGrid</a><a href="../?case=11">Watch a search</a
+      ><a href="../tests/">Run the checks</a>
+    </nav>
+    <img
+      src="screenshots/ShadowGrid-menu.jpg"
+      alt="ShadowGrid main menu with a live Warehouse patrol feed"
+    />
+    <h2>What works so far</h2>
+<p>Play any of 12 maps with four independent guards. Crouch with C, aim with Q, peek with E, throw with F and press X near an amber shutter. Cyan glass blocks movement but transmits sight. Watch each guard’s detection bar when crossing a flashlight beam.</p>
+<p>Press H in Smart mode. Mint lines show predicted escape routes. Select a guard to inspect its assignment, checked locations and timing. Guards divide rooms, flank and cover routes using reported evidence. Simple checks the reported clue and returns. Both modes share movement, hearing and recognition rules.</p>
+<nav><a href="../?case=11">Inspect a split formation</a><a href="../?walkthrough">Watch a full escape</a><a href="../?level=facility">Try security shutters</a></nav>
+<h2>Four Tactical predictions</h2>
+<p>These selected scripted Warehouse runs use seed 15. Open each scenario to inspect the paused decision. Coordinates start at zero. The scorer compares the peak with the actual cell after the AI chooses.</p>
+<ul>
+<li><a href="../?case=12">North · tick 35</a> — match at (1,10). The peak moved two cells north beyond the last sighting.</li>
+<li><a href="../?case=13">Backtrack · tick 37</a> — match at (1,11). The western neighbour of the last sighting had the strongest remaining evidence.</li>
+<li><a href="../?case=14">East · tick 32</a> — match at (16,8). The player moved one cell east of the last report.</li>
+<li><a href="../?case=15">Miss · tick 35</a> — the player stopped at (1,10). The team favoured the adjoining branch at (2,10). Recent observations left several routes plausible.</li>
+</ul>
+<h2>Replay and verification</h2>
+<p>Finish a mission to save its inputs locally. Mission history lets you replay each new recording, inspect a single guard and compare both modes. The simulated comparison stays out of the classroom dashboard. The 100 supervised rounds are pending.</p>
+<p>126 automated checks passed in Node and Chrome. Both modes have verified escape routes on every map. For 40 ticks after sight loss, different silent hidden positions produced identical observations and decisions.</p>
+<p>The largest map’s simulation took a median 2.28 ms per step. High-quality cloud Chrome rendering measured 1.8 FPS, with 16 of 30 refresh gaps longer than half a second. The 60 FPS laptop target remains unverified.</p>
+<nav><a href="TACTICAL.md">Current design and limitations</a><a href="../tests/performance.html">Measure rendering</a><a href="test-results.txt">Test log</a></nav>
+<details><summary>Earlier Stage 3 evidence · Classic rules, screenshots and timings</summary>
+    <h2>Classic prototype</h2>
+    <p>
+      Choose one of 12 maps and reach the green door without touching a guard.
+      The Scout, Sentry, Rover and Tracker each choose their own patrol routes.
+      Their vision stops at walls. Footsteps and thrown stones carry along open
+      corridors. A radio alert lets the team act on a clue.
+    </p>
+    <p>
+      Move with WASD or the arrows. Hold Shift to run, press F to throw and H to
+      reveal the Smart heatmap. Click any guard in the intelligence panel to see
+      why it chose its target. At the end, compare the same patrol seed with
+      Simple AI or export the results from Mission history.
+    </p>
+    <nav>
+      <a href="../?demo=sprint">Escape demo</a
+      ><a href="../?demo=wait">Capture demo</a
+      ><a href="../?case=6">Compare modes</a>
+    </nav>
+    <h2>How the guards think</h2>
+    <p>
+      Imagine a friend disappearing around a corner. Start where you last saw
+      them. With each step, they could stay still or move to an open square next
+      door. Cross out places you can see are empty. A sound adds a clue. Ask
+      friends to check different likely places. A stone can mislead the group.
+    </p>
+    <img
+      loading="lazy"
+      src="screenshots/ShadowGrid-lab.jpg"
+      alt="Warehouse search at tick 29 with four guard targets and a visible probability map"
+    />
+    <p>
+      In the lab, choose <strong>Divide the search</strong>. The replay pauses
+      at tick 28. Press Space once to see this frame. The diamond marks the last
+      sighting, the white ring marks the top guess and coloured rings show
+      assigned cells. Dotted lines show possible routes. Simple guards check a
+      report and return.
+    </p>
+    <h2>What stops the guards from cheating?</h2>
+    <p>
+      The world runs separately from the guard worker. At setup, the worker gets
+      terrain, width, guard homes, mode and a seed. Each tick it gets guard
+      poses, visible sightings, confirmed empty cells and audible events. A
+      stone reports the impact. A guard can chase only after its own sighting.
+    </p>
+    <p>
+      In the paired test, two controllers shared 19 ticks of identical history.
+      For the next 16 ticks the hidden player occupied two different unseen
+      cells. The filtered inputs and all decisions matched. Check
+      <a href="../js/sensors.js">the sensor gate</a>,
+      <a href="../js/ai/stateMachine.js">guard decisions</a> and
+      <a href="../tests/extended.js">the paired test</a>.
+    </p>
+    <h2>Three matches and one miss</h2>
+    <p>
+      These selected Warehouse replays use the same patrol seed. A match means
+      the actual cell is among the highest weighted cells after sight breaks.
+      One example is a tie. These examples illustrate how the model behaves.
+      They cannot establish its accuracy across players.
+    </p>
+    <div class="cards">
+      <div class="card">
+        <div class="mini">hide · Tick 14</div>
+        <h3>A corner narrows the search</h3>
+        <img
+          loading="lazy"
+          alt="A corner narrows the search"
+          src="screenshots/hide.png"
+        />
+        <p>
+          At (8,5), the player leaves sight. Sound and visible empty cells leave
+          one supported tile with 100% of the weight.
+        </p>
+        <a href="../?demo=hide&tick=14&heat">Replay this frame</a>
+      </div>
+      <div class="card">
+        <div class="mini">stone · Tick 12</div>
+        <h3>The lower wall limits movement</h3>
+        <img
+          loading="lazy"
+          alt="The lower wall limits movement"
+          src="screenshots/stone.png"
+        />
+        <p>
+          The player stays near (7,14) after throwing. This tile leads at 28.85%
+          as probability spreads along the wall.
+        </p>
+        <a href="../?demo=stone&tick=12&heat">Replay this frame</a>
+      </div>
+      <div class="card">
+        <div class="mini">stay · Tick 22</div>
+        <h3>Two cells tie for first</h3>
+        <img
+          loading="lazy"
+          alt="Two cells tie for first"
+          src="screenshots/stay.png"
+        />
+        <p>
+          The player stops at (10,1). This cell and (11,1) each hold 40%. The
+          guards cannot yet tell which is right.
+        </p>
+        <a href="../?demo=stay&tick=22&heat">Replay this frame</a>
+      </div>
+      <div class="card">
+        <div class="mini">sprint · Tick 28</div>
+        <h3>The sprint beats the prediction</h3>
+        <img
+          loading="lazy"
+          alt="The sprint beats the prediction"
+          src="screenshots/sprint.png"
+        />
+        <p>
+          The player reaches (18,1). The peak stays at (11,1) with 40.70%. The
+          model also allows pauses and turns, so a long straight sprint gets too
+          little weight.
+        </p>
+        <a href="../?demo=sprint&tick=28&heat">Replay this frame</a>
+      </div>
+    </div>
+    <h2>Map and test evidence</h2>
+    <p>
+      All 80 shared tests passed in Node and Chrome. Two additional Node checks
+      covered saved history and source isolation. Every floor tile connects to
+      its map’s entrance and exit. A recorded input route reached extraction
+      without a detection on every map in both modes. These are scripted routes
+      at seed 15.
+    </p>
+    <img
+      loading="lazy"
+      src="screenshots/ShadowGrid-facility.jpg"
+      alt="Maximum Security Facility with 40 columns, 28 rows and four guards"
+    />
+    <details>
+      <summary>Try a quiet escape on any of the 12 maps</summary>
+      <p>
+        <a href="../?level=warehouse&route">Warehouse</a> · Easy · 23 × 16 · 59
+        ticks
+      </p>
+      <p>
+        <a href="../?level=courtyard&route">Courtyard</a> · Easy · 23 × 16 · 87
+        ticks
+      </p>
+      <p>
+        <a href="../?level=maze&route">Maze</a> · Medium · 23 × 16 · 73 ticks
+      </p>
+      <p>
+        <a href="../?level=office&route">Corporate Office</a> · Medium · 28 × 20
+        · 77 ticks
+      </p>
+      <p>
+        <a href="../?level=parking&route">Underground Parking</a> · Medium · 30
+        × 20 · 91 ticks
+      </p>
+      <p>
+        <a href="../?level=lab&route">Research Laboratory</a> · Hard · 30 × 22 ·
+        89 ticks
+      </p>
+      <p>
+        <a href="../?level=yard&route">Shipping Container Yard</a> · Medium · 32
+        × 22 · 89 ticks
+      </p>
+      <p>
+        <a href="../?level=metro&route">Metro Station</a> · Hard · 32 × 24 · 93
+        ticks
+      </p>
+      <p>
+        <a href="../?level=data&route">Data Centre</a> · Hard · 30 × 22 · 89
+        ticks
+      </p>
+      <p>
+        <a href="../?level=base&route">Military Training Base</a> · Hard · 34 ×
+        24 · 101 ticks
+      </p>
+      <p>
+        <a href="../?level=factory&route">Industrial Factory</a> · Expert · 36 ×
+        26 · 153 ticks
+      </p>
+      <p>
+        <a href="../?level=facility&route">Maximum Security Facility</a> ·
+        Expert · 40 × 28 · 119 ticks
+      </p>
+    </details>
+    <nav>
+      <a href="test-results.txt">Test log</a
+      ><a href="evidence.txt">Prediction data</a
+      ><a href="../tests/mobile.html">Layout checks</a
+      ><a href="../tests/performance.html">Canvas timing</a>
+    </nav>
+    <h2>Still to do</h2>
+    <p>
+      On the largest grid, 270 engine steps took 0.82 ms at the median and 5.58
+      ms at the 95th percentile in Node on Linux. The cloud Chrome renderer
+      managed 1.7 frames per second over 30 intervals at 1363 × 936. This missed
+      the 60 FPS target. Test performance on a physical laptop and verify the
+      Windows launcher, other browsers and mobile controls.
+    </p>
+    <p>
+      The 100-round classroom study is pending. Ten classmates should each play
+      five rounds per mode. Record catch rate and median time among catches,
+      then review heatmap examples from human rounds. The local history and
+      <a href="classroom.csv">blank study sheet</a> support this work. Demo and
+      Tutorial records must stay separate.
+    </p>
+    <nav>
+      <a href="../">Return to game</a><a href="TESTING.md">Testing notes</a
+      ><a href="ANTI_CHEAT.md">Code review</a
+      ><a href="ARCHITECTURE.md">Architecture</a>
+    </nav>
+    </details><nav><a href="../">Return to game</a><a href="ANTI_CHEAT.md">Sensor code review</a></nav>
+  </article>
+</html>

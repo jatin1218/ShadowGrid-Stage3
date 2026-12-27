@@ -1,0 +1,50 @@
+{
+  "warehouse": {
+    "seed": 15,
+    "trace": "R--R--U--U--U--U--R--R--R--R--R--U--R--R--R-----R--R--R--R--R--R--U--U--U--R--R--R--U--U--U--------D-----U--U--L"
+  },
+  "courtyard": {
+    "seed": 15,
+    "trace": "R--R--R--R--U--U--R--R--R--R--R-----R--R-----------R-----U--L-----R--R--R--R--L--U--U--U--U--U--R--R--R--R--U--U--U--U"
+  },
+  "maze": {
+    "seed": 15,
+    "trace": "U--U--U--U--R--R--R-----R--U--U--U--U--R--R--R--R--U--U--U--U--R--R--R--R--R--R--R--R--R--R"
+  },
+  "office": {
+    "seed": 15,
+    "trace": "U--U--U--R--R--R--R--R--R--R--R--R--U--U--U--U--U--R--R--R--R--R--U--R--U--U--U--R--R--R--R--R--U--U--U--U--R--R--R"
+  },
+  "parking": {
+    "seed": 15,
+    "trace": "R--R--R--R--R--U--------U--R--R--R--R--R--R--R--R--R--R--R--R--R--R--U--U--U--U--U--U--U--U--U--U--R--R--U--R--R--U--R--U--R--U"
+  },
+  "lab": {
+    "seed": 15,
+    "trace": "U--U--U--R--R--U--U--U--R--R--R--R--D--D--R--R--R--R--D--R--R--U--R--R--R--R--R--U--U--U--R--R--R--R--R--U--U--R--R--R--U--U--U--U--U--U--U--U--U"
+  },
+  "yard": {
+    "seed": 15,
+    "trace": "U--U--U--U--U--R--R--U--R--R--R--R--R--U--U--U--U--R--R--U--U--U--U--R--R--R--R--R--R--R--R--U--R--R--R--R--U--U--U--R--R--R--R--R--R"
+  },
+  "metro": {
+    "seed": 15,
+    "trace": "R--R--U--R--R--R--R--R--U--U--U--U--U--U-----L--U--U--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--U--U--U--U--U--U--U--U--U--U--U"
+  },
+  "data": {
+    "seed": 15,
+    "trace": "---D--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--U--U--U--U--U--U--U--U--U--U--U--U--U--U--U--U--U--U--U--R"
+  },
+  "base": {
+    "seed": 15,
+    "trace": "U--U--U--U--U--U--U--U--L--U--U--U--U--U--U--U--U--U--U--U--U--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R--R"
+  },
+  "factory": {
+    "seed": 15,
+    "trace": "R--U--------U--R--R--R--R--R--U--R--R--R--D--R--R--R--R--R--U--R--R--R--R--R--R--R--R--R--U--R--U--U--U--U--U--U--R--R--R--R--R--R--U--U--U--U--U--R--U--U--U--U--U--U--U"
+  },
+  "facility": {
+    "seed": 15,
+    "trace": "U--U--U--U--R--R--R--U--U--U--U--R--R--R--R--R--U--U--R--R--R--R--R--U--R--R--R--U--U--U--R--R--R--R--U--U--U--U--R--R--R--R--R--R--R--U--U--U--U--R--R--R--R--R--U--U--R--R--R--R"
+  }
+}

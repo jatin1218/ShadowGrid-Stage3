@@ -1,0 +1,50 @@
+{
+  "warehouse": {
+    "seed": 15,
+    "trace": "R-R-U-U-U-U-R-R-R-R-R-U-R-R-R-R-U-U-R-R-R-U-U-U-U-U-R-R-R-R"
+  },
+  "courtyard": {
+    "seed": 15,
+    "trace": "R-R-R-R-U-U-R-R-R-R-R-R-U---D---------R-R-D---------U---U-R-R-U-U-U-R-U-R-R-R-U-U-U-U-U"
+  },
+  "maze": {
+    "seed": 15,
+    "trace": "R-U---U---R---L-L-U-U-R-R-R-R-U-U-U-U-R-R-R-R-U-U-U-U-R-R-R-R-R-R-R-R-R-R"
+  },
+  "office": {
+    "seed": 15,
+    "trace": "U-U-U-R-R-R-R-R-R-R-R-R-R-U-R-R-R-R-U-U-U-R-U-U-U-U-U-U-U-U-U-R-R-R-R-R-R-R-R"
+  },
+  "parking": {
+    "seed": 15,
+    "trace": "U-U-U---L-U-U-U-R-R-R-R-R-R-R-R-R-R-R-R-R-R-R-R-R-R-R-R-R-U-U-R-R-R-R-R-R-U-U-U-U-U-U-U-U-L"
+  },
+  "lab": {
+    "seed": 15,
+    "trace": "U-U-U-R-R-U-U-U-R-R-R-R-U-U-U-L-U-U-R-R-R-U-U-R-R-R-R-R-R-R-U-U-R-R-R-R-R-U-U-R-R-R-R-R-U"
+  },
+  "yard": {
+    "seed": 15,
+    "trace": "U-U-U-U-U-R-R-U-R-R-R-R-R-U-U-U-U-R-R-U-U-U-U-R-R-R-R-R-R-R-R-U-R-R-R-R-U-U-U-R-R-R-R-R-R"
+  },
+  "metro": {
+    "seed": 15,
+    "trace": "R-R-U-R-U-U-U-U-R-R-R-U-U-U-U-U-U-U-R-R-R-U-U-R-R-U-U-R-R-R-R-U-R-R-U-U-R-R-R-U-R-R-R-R-R-R-R"
+  },
+  "data": {
+    "seed": 15,
+    "trace": "D-R-R-R-R-R-R-R-R-R-R-R-U-U-U-R-U-U-R-R-R-R-U-U-U-U-U-U-U-U-U-U-U-U-U-U-R-R-R-R-R-R-R-R-R"
+  },
+  "base": {
+    "seed": 15,
+    "trace": "U-U-U-U-U-U-U-U-L-U-U-R-R-R-R-R-R-U-U-U-R-R-R-U-U-R-R-R-R-R-R-R-R-U-R-R-R-R-R-R-R-R-R-R-R-R-R-U-U-U-U"
+  },
+  "factory": {
+    "seed": 15,
+    "trace": "R-U-U---R-R-R-R-R-U-R-R-R-U-U-U-------------------------------D-D-D-D-R-R-R-R-R-U-R-R-R-R-R-R-R-R-R-R-U-U-U-U-U-U-U-R-R-R-R-R-R-U-U-U-U-U-R-U-U-U-U-U-U-U"
+  },
+  "facility": {
+    "seed": 15,
+    "trace": "U-U-U-U-R-R-R-U-U-U-U-R-R-R-R-R-U-U-R-R-R-R-R-U-R-R-R-U-U-U-R-R-R-R-U-U-U-U-R-R-R-R-U-U-U-U-U-U-R-R-R-R-R-R-R-R-R-R-R-R"
+  }
+}
